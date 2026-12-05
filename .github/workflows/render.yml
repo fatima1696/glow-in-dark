@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       preview_only: { description: "Render only the first 150 frames (about 5 s)", type: boolean, default: false }
+      draft_without_voice: { description: "DRAFT: render without the voiceover (stamped DRAFT, NO VOICEOVER; not a finished video)", type: boolean, default: false }
   push:
     branches: [main]
     paths: ["src/**", "scripts/**", "script.txt", "package.json", "public/voice.mp3", ".github/workflows/render.yml"]
@@ -17,6 +18,7 @@ jobs:
 
       # The voiceover is a requirement, not an option: a silent or captions-only video is not finished.
       - name: Require narration
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.draft_without_voice) }}
         run: test -f public/voice.mp3 || { echo "::error::public/voice.mp3 is required (dramatic voiceover, see voice-direction.md)"; exit 1; }
 
       - uses: actions/setup-node@v4
@@ -45,11 +47,19 @@ jobs:
       # Do NOT run `npm run script` here: it would overwrite the retimed sentenceTimes. Commit src/data/glow.json after `npm run retime`.
       - name: Derive sound cues from the animation events
         run: npm run cues
+      # Draft runs only: remove the voiceover reference for this run (never committed) so the render does not look for the missing file.
+      - name: Draft, strip voiceover reference
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.draft_without_voice }}
+        run: |
+          echo "::warning::DRAFT render without voiceover. This is not a finished video."
+          node -e "const fs=require('fs');const p='src/data/glow.json';const d=JSON.parse(fs.readFileSync(p));delete d.meta.voiceFile;fs.writeFileSync(p,JSON.stringify(d,null,2))"
       - name: Render preview (frames 0-150)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.preview_only }}
-        run: npx remotion render src/index.ts Glow out/glow-preview.mp4 --frames=0-150 --gl=swangle
+        env: { NAME: "${{ inputs.draft_without_voice && 'glow-DRAFT-no-voice-preview' || 'glow-preview' }}" }
+        run: npx remotion render src/index.ts Glow "out/$NAME.mp4" --frames=0-150 --gl=swangle
       - name: Render full video
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.preview_only) }}
-        run: npx remotion render src/index.ts Glow out/glow.mp4 --gl=swangle --concurrency=2
+        env: { NAME: "${{ (github.event_name == 'workflow_dispatch' && inputs.draft_without_voice) && 'glow-DRAFT-no-voice' || 'glow' }}" }
+        run: npx remotion render src/index.ts Glow "out/$NAME.mp4" --gl=swangle --concurrency=2
       - uses: actions/upload-artifact@v4
         with: { name: glow-video, path: "out/*.mp4", if-no-files-found: error, retention-days: 14 }
