@@ -1,0 +1,33 @@
+{
+  "meta": { "id": "glow", "fps": 30, "width": 720, "height": 1280, "voiceFile": "voice.mp3", "bedFile": "music/bed.mp3" },
+  "scenes": [
+    { "id": "hook", "component": "GlowHook", "sentences": [0, 1],
+      "visual": { "setup": "exterior", "scale": "macro", "camera": "low-angle-push-in", "palette": "night-green", "background": "dark-room", "subject": "painted-star", "light": "lamp-then-glow", "style": "lit-3d" },
+      "phenomena": [ { "sound": "lamp switch click + mains hum (bed)", "driver": "lamp on/off (curves.lamp)" }, { "sound": "tiny glass pings (sonification of flashes)", "driver": "each flashing powder grain" }, { "sound": "soft absorb ticks", "driver": "light hitting the paint" } ] },
+    { "id": "formula", "component": "GlowFormula", "sentences": [2, 2], "xf": 0.35, "xfStyle": "whip",
+      "visual": { "setup": "diagram", "scale": "abstract", "camera": "flat-front", "palette": "ink-teal", "background": "blueprint-grid", "subject": "formula-and-dots", "light": "none", "style": "flat-2d" },
+      "phenomena": [ { "sound": "glass pings (sonification)", "driver": "the europium dots twinkling" } ] },
+    { "id": "crystal", "component": "GlowCrystal", "sentences": [3, 6], "xf": 0.4, "xfStyle": "wipe",
+      "visual": { "setup": "crystal-lattice", "scale": "atomic", "camera": "orbit-close", "palette": "violet-cyan", "background": "void", "subject": "atoms-and-electrons", "light": "photon-beam", "style": "lit-3d" },
+      "phenomena": [ { "sound": "soft absorb ticks", "driver": "each photon landing on the crystal" }, { "sound": "rising blip (sonification)", "driver": "an electron jumping to the higher level" }, { "sound": "low click into place", "driver": "an electron getting trapped in a flaw" } ] },
+    { "id": "energy", "component": "GlowEnergy", "sentences": [7, 8], "xf": 0.3, "xfStyle": "flash",
+      "visual": { "setup": "energy-levels", "scale": "atomic", "camera": "side-on-ladder", "palette": "slate-gold", "background": "dark-slate", "subject": "energy-shelves", "light": "flash-green", "style": "lit-3d" },
+      "phenomena": [ { "sound": "rising blip (sonification)", "driver": "each electron escaping its trap" }, { "sound": "glass ping", "driver": "each electron falling back and flashing" }, { "sound": "glow shimmer (bed)", "driver": "glow level (curves.glow)" } ] },
+    { "id": "glowfield", "component": "GlowField", "sentences": [9, 10], "xf": 0.5, "xfStyle": "fade",
+      "visual": { "setup": "glow-field", "scale": "atomic-to-macro", "camera": "long-pull-back", "palette": "deep-green", "background": "black", "subject": "flash-field", "light": "self-glow", "style": "additive-3d" },
+      "phenomena": [ { "sound": "glass pings thinning out", "driver": "flash rate = trapped electrons left" }, { "sound": "glow shimmer (bed)", "driver": "glow level (curves.glow)" } ] },
+    { "id": "outro", "component": "GlowOutro", "sentences": [11, 11], "xf": 0.3, "xfStyle": "whip",
+      "visual": { "setup": "exterior", "scale": "macro", "camera": "dolly-in-wide", "palette": "night-green", "background": "dark-room", "subject": "painted-star", "light": "lamp-recharge", "style": "lit-3d" },
+      "phenomena": [ { "sound": "lamp switch click + mains hum (bed)", "driver": "lamp on (curves.lamp)" }, { "sound": "soft absorb ticks", "driver": "light hitting the paint" }, { "sound": "glass pings returning", "driver": "glow coming back" } ] }
+  ],
+  "overlays": [
+    { "type": "pill", "sentence": 6, "offset": 0.3, "dur": 1.4, "x": 0.5, "y": 0.2, "text": "Missing atom" },
+    { "type": "pill", "sentence": 6, "offset": 1.6, "dur": 1.4, "x": 0.5, "y": 0.2, "text": "Misplaced atom" }
+  ],
+  "curves": {
+    "lamp": [ { "sentence": 0, "v": 1 }, { "sentence": 0, "offset": 1.6, "v": 1 }, { "sentence": 0, "offset": 1.75, "v": 0 }, { "sentence": 11, "offset": 0.4, "v": 0 }, { "sentence": 11, "offset": 0.55, "v": 1 }, { "sentence": 12, "v": 1 } ],
+    "glow": [ { "sentence": 0, "v": 0 }, { "sentence": 0, "offset": 1.7, "v": 0 }, { "sentence": 0, "offset": 2.0, "v": 1 }, { "sentence": 1, "v": 0.85 }, { "sentence": 1, "offset": 2.0, "v": 0.85 }, { "sentence": 2, "offset": 0.3, "v": 0 },
+              { "sentence": 7, "v": 0 }, { "sentence": 8, "offset": 0.8, "v": 0.35 }, { "sentence": 9, "v": 0.8 }, { "sentence": 10, "v": 0.95 }, { "sentence": 11, "v": 0.1 }, { "sentence": 11, "offset": 1.0, "v": 0.1 }, { "sentence": 12, "v": 0.95 } ]
+  },
+  "heroes": [ { "sentence": 8, "offset": 0.8 }, { "sentence": 9, "offset": 2.2 } ]
+}

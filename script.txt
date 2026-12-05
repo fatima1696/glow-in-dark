@@ -1,0 +1,12 @@
+Glow-in-the-dark paint stores light, then releases it slowly.
+The paint contains a special powder.
+It is usually strontium aluminate with a little europium.
+Light hits the powder.
+Some electrons absorb the energy and jump to a higher level.
+There, they get caught in tiny flaws in the crystal.
+These flaws are missing or misplaced atoms.
+Slowly, the electrons escape one by one.
+Each electron gives off a tiny flash of light as it falls back.
+Millions of tiny flashes look like a steady glow.
+As the trapped electrons run out, the glow fades.
+Put it back in the light, and it charges again.
